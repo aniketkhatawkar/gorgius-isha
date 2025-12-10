@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Gorgius Isha</title>
+  <style>
+    body { background: black; margin: 0; overflow: hidden; }
+    video { width: 100vw; height: 100vh; object-fit: cover; }
+  </style>
+</head>
+<body>
+  <video id="camera" autoplay playsinline></video>
+
+  <script>
+    async function openFrontCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: "user" } // front camera
+        });
+        document.getElementById("camera").srcObject = stream;
+      } catch (err) {
+        alert("Camera permission denied or not supported.");
+      }
+    }
+
+    openFrontCamera();
+  </script>
+</body>
+</html>
